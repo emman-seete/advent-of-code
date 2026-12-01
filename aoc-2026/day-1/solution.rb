@@ -4,4 +4,7 @@ container_ids = File.readlines("input.txt", chomp: true)
     .reject(&:empty?)
     .map(&:to_i)
 
-puts "#{container_ids}"
+counts = container_ids.tally
+common_ids = counts.max_by(3) { |_id, count| count }
+
+puts "#{common_ids}"
