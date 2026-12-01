@@ -1,4 +1,5 @@
 # Day 1 - Advent of Code
+# Puzzle 1
 
 container_ids = File.readlines("input.txt", chomp: true)
     .reject(&:empty?)
