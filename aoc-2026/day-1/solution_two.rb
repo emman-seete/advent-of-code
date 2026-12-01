@@ -8,4 +8,4 @@ container_ids = File.readlines("input.txt", chomp: true)
 counts = container_ids.tally
 least_common_ids = counts.min_by(3) { |_id, count| count }
 
-puts "#{least_common_ids}"
+puts "#{least_common_ids.map(&:first).reduce(:*)}"
