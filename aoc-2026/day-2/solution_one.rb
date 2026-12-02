@@ -4,4 +4,15 @@
 COLORS = "roygbv"
 
 program = File.read("input.txt").strip
-puts program
+position = 0
+total = 0
+
+program.each_char do |color|
+    target = COLORS.index(color)
+    distance = (target - position) % COLORS.length
+    distance = COLORS.length if distance.zero?
+    total += distance
+    position = target
+end
+
+puts total
